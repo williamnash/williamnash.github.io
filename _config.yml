@@ -9,8 +9,8 @@ author:
   linkedin:       https://www.linkedin.com/in/will-nash/
   github:         https://github.com/williamnash
 
-# Blank hides the Resume link.
-resume:           /assets/wnash-2026-10-02.pdf
+# Blank hides the Resume link. Update the file with _tools/resume.py.
+resume:           /assets/wnash-resume.pdf
 
 markdown:         kramdown
 kramdown:

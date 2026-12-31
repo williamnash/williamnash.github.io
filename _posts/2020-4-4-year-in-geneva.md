@@ -1,6 +1,7 @@
 ---
 layout: post
 title: A Year In Geneva
+image: /images/small/mont-saleve.jpeg
 ---
 
 While in quarantine for the Coronavirus pandemic, I thought this might be a good time to write out my experience having 
