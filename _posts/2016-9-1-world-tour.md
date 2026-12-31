@@ -1,6 +1,7 @@
 ---
 layout: post
 title: World Tour
+image: /images/small/angkor-wat.jpg
 ---
 
 Just a few days ago I got back from a month long excursion around the world; stopping at Shanghai in China, Siem Reap in Cambodia, New Delhi in India, Vienna in Austria, Barcelona in Spain, and Amsterdam in the Netherlands. I've been incredibly fortunate to be able to afford both the time and money to take this trip, and felt it would be worthwhile to both document it for my own sake, and to let others enjoy it in the five minutes they spend scanning the pictures in this post.
@@ -29,7 +30,7 @@ When I first planned my trip, I was deciding on either going to Europe for citie
 
 ![The Bund](/images/shanghai.jpg)
 
-The above picture is of "The Bund" and was one of the main reasons I had decided to go to Shanghai. It also happened to be very straight forward to get into with Shanghai's new [on arrival 144 hour visa](http://www.sh-immigration.gov.cn/listPageEn.aspx?lx=40&id=4414). Shanghai was hot, filled with strange smells, and I didn't know what I was eating the whole time except for this awful egg sandwich at [my hostel](http://www.hostelworld.com/hosteldetails.php/The-Phoenix/Shanghai/33509), but still remained one of my favorite cities on the trip, and introduced me to [China's secret mountain paradise](https://en.wikipedia.org/wiki/Guilin). 
+The above picture is of "The Bund" and was one of the main reasons I had decided to go to Shanghai. It also happened to be very straight forward to get into with Shanghai's new [on arrival 144 hour visa](https://web.archive.org/web/20160902164842/http://www.sh-immigration.gov.cn/listPageEn.aspx?lx=40&id=4414). Shanghai was hot, filled with strange smells, and I didn't know what I was eating the whole time except for this awful egg sandwich at [my hostel](https://web.archive.org/web/20160620115052/http://www.hostelworld.com/hosteldetails.php/The-Phoenix/Shanghai/33509), but still remained one of my favorite cities on the trip, and introduced me to [China's secret mountain paradise](https://en.wikipedia.org/wiki/Guilin). 
 
 The Yu Gardens were the highlight of Shanghai. They were cheap to get into (~ $6.00) and were spectacularly gorgeous. They really set the pace for the rest of the trip. Shanghai Circus World was also pretty crazy and worth looking into, there is also a park nearby there that will probably be completed by the time you would go.
 
@@ -38,13 +39,13 @@ The Yu Gardens were the highlight of Shanghai. They were cheap to get into (~ $6
 Advice for those who go:
 
 - 5 days seemed a comfortable amount of time 
-- Check out the clubs, [one has a shark tank](http://www.m1ntglobal.com/club-shanghai)
+- Check out the clubs, [one has a shark tank](https://web.archive.org/web/20160823180347/http://www.m1ntglobal.com/club-shanghai)
 - Taxi drivers rarely speak english
 - Google doesn't work there, bring your own map
 
 ### Siem Reap, Cambodia
 
-I think I did Cambodia incorrectly. [My hostel](http://www.hostelworld.com/hosteldetails.php/Golden-Mango-Inn/Siem-Reap/11755) was a bit out of the way from the city (or really just far from Pub Street), and didn't have the social atmosphere I found in most of the other countries. That said, I had initially planned the trip to have isolating breaks in somewhat remote hostels to really experience the city myself, but they really just ended up making me lonely. In some ways the breaks turned out to be necessary, because if I instead just partied in each city, I probably would have come back with nothing but blurred memories.
+I think I did Cambodia incorrectly. [My hostel](https://web.archive.org/web/20160725151931/http://www.hostelworld.com/hosteldetails.php/Golden-Mango-Inn/Siem-Reap/11755) was a bit out of the way from the city (or really just far from Pub Street), and didn't have the social atmosphere I found in most of the other countries. That said, I had initially planned the trip to have isolating breaks in somewhat remote hostels to really experience the city myself, but they really just ended up making me lonely. In some ways the breaks turned out to be necessary, because if I instead just partied in each city, I probably would have come back with nothing but blurred memories.
 
 The first day in Cambodia I did a sunrise tour of Angkor Wat. How this tour goes is entirely dependant on the weather. I was lucky enough to have a reasonable sunrise, but it sounded like half the time it was just clouds or rain. The whole thing was a bit too touristy for me, as there were hundreds of people taking the same exact pictures of the things I was, but I'm still glad I went. 
 
@@ -57,7 +58,7 @@ The rest of the day I had a guided tour throughout most of the temples. These ag
 Advice for those who go:
 
 - 5 days was too much, travel around Cambodia or SEA if you can 
-- Get a [massage](http://www.kampucheaspa.com/)
+- Get a [massage](https://web.archive.org/web/20161004095459/http://www.kampucheaspa.com/)
 - Stay near Pub Street 
 - Food is awesome and nearly free
 
@@ -126,7 +127,7 @@ Advice for those who go:
 
 ### Amsterdam, Holland
 
-In Amsterdam I stayed at the [Lucky Lake Hostel](www.hostelworld.com/Lucky_Lake), which was about 45 minutes from the city center, but had a really nice lake. This was after I burst my eardrum, so unfortunately I couldn't swim in it. I would recommend staying in the city center if you really want to experience Amsterdam, but if you have already been or are looking for a quiet getaway, Lucky Lake might be a nice place to check out. 
+In Amsterdam I stayed at the Lucky Lake Hostel, which was about 45 minutes from the city center, but had a really nice lake. This was after I burst my eardrum, so unfortunately I couldn't swim in it. I would recommend staying in the city center if you really want to experience Amsterdam, but if you have already been or are looking for a quiet getaway, Lucky Lake might be a nice place to check out. 
 
 I went to Amsterdam both to experience the city I had heard about, and for the M.C. Escher museum. The museum was about an hour train ride away in the Hague, but worth the trip if you're a fan. It's in an old palace so each room has little blurbs about what the room was used for, then sweet Escher paintings or carvings on the walls. 
 

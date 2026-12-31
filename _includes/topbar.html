@@ -1,7 +1,7 @@
-<aside class="sidebar">
-  <div class="sidebar-inner">
+<header class="topbar">
+  <div class="inner">
     <div class="who">
-      <img src="{{ '/images/me-square.jpg' | relative_url }}" alt="" width="88" height="88">
+      <img src="{{ '/images/me-square.jpg' | relative_url }}" alt="" width="56" height="56">
       <div>
         <a class="who-name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
         <p class="who-role"><span>Head of Engineering</span><span>Chloris Geospatial</span></p>
@@ -15,7 +15,7 @@
         {% assign parts = item | split: ":" %}
         <a href="{{ parts[1] | relative_url }}"{% if section == parts[1] %} aria-current="page"{% endif %}>{{ parts[0] }}</a>
       {% endfor %}
+      {% if site.resume != '' %}<a class="resume" href="{{ site.resume | relative_url }}">Resume (PDF)</a>{% endif %}
     </nav>
-    {% include contact.html %}
   </div>
-</aside>
+</header>

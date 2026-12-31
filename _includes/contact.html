@@ -1,6 +1,8 @@
-<div class="contact{% if include.foot %} contact-foot{% endif %}">
-  {% if site.resume != '' %}<a class="resume" href="{{ site.resume | relative_url }}">Resume (PDF)</a>{% endif %}
-  <div class="others">
-    {% if site.author.email != '' %}<a href="mailto:{{ site.author.email }}">Email</a>{% endif %}<a href="{{ site.author.linkedin }}">LinkedIn</a><a href="{{ site.author.github }}">GitHub</a>
+<footer class="contact">
+  <div class="inner">
+    {% if site.resume != '' %}<a href="{{ site.resume | relative_url }}">Resume (PDF)</a>{% endif %}
+    {% if site.author.email != '' %}<a href="mailto:{{ site.author.email }}">Email</a>{% endif %}
+    <a href="{{ site.author.linkedin }}">LinkedIn</a>
+    <a href="{{ site.author.github }}">GitHub</a>
   </div>
-</div>
+</footer>

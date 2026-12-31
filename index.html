@@ -5,29 +5,46 @@ permalink: /
 description: "William Nash leads engineering at Chloris Geospatial, measuring forest carbon from space. Previously particle physics at CERN and proton-therapy software."
 ---
 
-<h1 class="headline">My career has been spent where software meets the physical world.</h1>
-<p class="lede">I did my PhD on the CMS detector at CERN, arguably the most complicated machine in the world, and then wanted to put those skills toward a bigger purpose. Today I lead engineering at <a href="https://chloris.earth">Chloris Geospatial</a>, where we measure the world's forest carbon from space.</p>
+<img class="band" src="{{ '/images/home.jpg' | relative_url }}" srcset="{{ '/images/small/home.jpg' | relative_url }} 1200w, {{ '/images/home.jpg' | relative_url }} 2400w" sizes="max(100vw, 33rem)" alt="Autumn forest in the White Mountains, New Hampshire, seen from above" width="2400" height="893" fetchpriority="high">
 
-<h2 class="label">Experience</h2>
+<section class="hero">
+  <h1>My career has been spent where software meets the physical world.</h1>
+  <p class="lede">I did my PhD on the CMS detector at CERN and then wanted to put those skills toward a bigger purpose. Today I lead engineering at <a href="https://chloris.earth">Chloris Geospatial</a>, where we measure the world's forest carbon from space.</p>
+  <p class="award"><a href="https://breakthroughprize.org/">Breakthrough Prize in Fundamental Physics</a>, 2025, awarded to the LHC collaborations (as a CMS member)</p>
+</section>
+
+<h2>Experience</h2>
 <ul class="rows">
   <li class="row">
-    <span class="when">2022 – now</span>
-    <div><strong>Head of Engineering</strong> <span class="org">· Chloris Geospatial</span>
-      <p>I joined in 2022 and spent most of my time since on the platform that turns petabytes of satellite imagery into carbon-stock maps of the whole planet, 25 years deep. Now I lead the team that builds it.</p></div>
+    <div class="role"><span class="when">2022 – now</span> <strong>Head of Engineering</strong> <span class="org">Chloris Geospatial</span></div>
+    <p>I joined in 2022 and spent most of my time since on the platform that turns petabytes of satellite imagery into carbon-stock maps of the whole planet, 25 years deep. Now I lead the team that builds it.</p>
   </li>
   <li class="row">
-    <span class="when">2016 – 2022</span>
-    <div><strong>PhD, then postdoc</strong> <span class="org">· UCLA and CERN</span>
-      <p>My thesis had two halves: a pattern-recognition algorithm that looks for muons 40 million times a second, and a search through petabytes of LHC data for a long-lived particle that could point to dark matter.</p></div>
+    <div class="role"><span class="when">2016 – 2022</span> <strong>PhD, then postdoc</strong> <span class="org">UCLA and CERN</span></div>
+    <p>My thesis had two halves: a pattern-recognition algorithm that looks for muons 40 million times a second, and a search through petabytes of LHC data for a long-lived particle that could point to dark matter.</p>
   </li>
   <li class="row">
-    <span class="when">2014 – 2016</span>
-    <div><strong>Software Engineer</strong> <span class="org">· Mevion Medical Systems</span>
-      <p>My first job out of school: simulating, testing and writing software for a prototype magnet that steers proton beams used to treat cancer.</p></div>
+    <div class="role"><span class="when">2014 – 2016</span> <strong>Software Engineer</strong> <span class="org">Mevion Medical Systems</span></div>
+    <p>My first job out of school: simulating and testing a prototype magnet, and writing the real-time algorithms that steer proton beams used to treat cancer.</p>
   </li>
   <li class="row">
-    <span class="when">2010 – 2014</span>
-    <div><strong>BA in Physics, cum laude</strong> <span class="org">· Boston University</span></div>
+    <div class="role"><span class="when">2010 – 2014</span> <strong>BA in Physics, cum laude</strong> <span class="org">Boston University</span></div>
   </li>
 </ul>
 <p class="more"><a href="{{ '/professional/' | relative_url }}">Full history on the Work page →</a></p>
+
+<h2>Side projects</h2>
+<ul class="rows">
+  <li class="row">
+    <div class="role"><strong><a href="https://github.com/williamnash/mandelflow">mandelflow</a></strong> <span class="org">Python, Dask, Zarr, Kubernetes</span></div>
+    <div>
+      <a href="{{ '/mandelbrot/' | relative_url }}"><img class="shot" src="{{ '/images/mandelflow.jpg' | relative_url }}" alt="Open the live Mandelbrot explorer" width="1400" height="600" loading="lazy"></a>
+      <p>One Mandelbrot fractal, computed again and again with bigger tools: from a plain Python loop to a GPU shader that runs about 1,000 times faster on the same laptop. I also split a 600-frame zoom across four Kubernetes pods.</p>
+      <p class="more"><a href="{{ '/mandelbrot/' | relative_url }}">Zoom into it live in your browser →</a></p>
+    </div>
+  </li>
+  <li class="row">
+    <div class="role"><strong><a href="https://github.com/williamnash/notes">Math and physics notes</a></strong> <span class="org">LaTeX</span></div>
+    <p>Two books of notes I've kept since 2017, one on mathematics and one on physics, from linear algebra to particle physics.</p>
+  </li>
+</ul>
