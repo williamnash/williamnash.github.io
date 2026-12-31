@@ -98,7 +98,7 @@ li + li { margin-top: 0.3rem; }
 
 .shot { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: 4px; margin: 0.3rem 0 1rem; }
 
-/* Mandelbrot explorer. The still picture shows until the page knows the live one can run. */
+/* Mandelbrot explorer. The live one shows first; the still picture takes over if it cannot run. */
 .explorer { margin: 2rem 0; }
 .explorer canvas { display: none; width: 100%; height: clamp(13rem, 66vh, 46rem); border-radius: 4px; background: #000; cursor: grab; touch-action: none; }
 .explorer canvas.dragging { cursor: grabbing; }
@@ -217,6 +217,6 @@ dd + dd { grid-column: 2; border-top: 0; padding-top: 0; margin-top: -0.4rem; }
 }
 
 @media print {
-  .topbar .nav, .explorer.live .controls.controls { display: none; }
+  .topbar .nav, .hero:has(+ .explorer) p, .explorer.live .controls.controls { display: none; }
   .explorer.live:not(.unsupported) canvas { height: auto; }
 }

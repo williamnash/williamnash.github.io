@@ -288,7 +288,7 @@ function drawSharp() {                 // one strip per frame; true when the pic
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, targetTexture, 0);
     sharp = { w, h, y: h, k: 0 };
-    strip = FIRST_STRIP;
+    strip = Math.min(strip, FIRST_STRIP);
   }
   const { w, h, k } = sharp, rows = Math.min(sharp.y, Math.max(4, Math.round(strip))), began = performance.now();
   gl.bindFramebuffer(gl.FRAMEBUFFER, target);

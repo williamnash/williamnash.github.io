@@ -5,6 +5,7 @@ The Resume link always points at assets/wnash-resume.pdf, so only the file chang
 committed here: read the changes it prints, then commit the PDF. Needs pdflatex, pdftotext and pdfinfo."""
 import difflib
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -21,6 +22,12 @@ def content(pdf):
     words = subprocess.run(["pdftotext", "-layout", pdf, "-"], check=True, capture_output=True, text=True).stdout
     links = subprocess.run(["pdfinfo", "-url", pdf], check=True, capture_output=True, text=True).stdout
     return words.splitlines() + re.findall(r"\S+:\S+$", links, re.M)
+
+
+def warn():
+    status = subprocess.run(["git", "status", "--porcelain", "document.tex", "resume.cls"], cwd=repo, capture_output=True, text=True)
+    if status.stdout.strip():
+        print("WARNING: this includes resume edits that aren't committed in the resume repo yet.")
 
 
 if not (repo / "document.tex").exists():
@@ -44,11 +51,11 @@ with tempfile.TemporaryDirectory() as tmp:
     changes = list(difflib.unified_diff(content(published) if published.exists() else [], content(built), "on the site", "new build", lineterm="", n=0))
     if not changes:
         print("The site already has the latest resume.")
+        warn()
         sys.exit()
     shutil.copy(built, published)
 
 print("\n".join(changes))
 print(f"\nUpdated {published}. Read the changes above before you commit it.")
-if subprocess.run(["git", "status", "--porcelain", "document.tex", "resume.cls"], cwd=repo, capture_output=True, text=True).stdout.strip():
-    print("WARNING: this includes resume edits that aren't committed in the resume repo yet.")
-    print(f"To undo it: git -C {site} checkout -- assets/wnash-resume.pdf")
+print(f"To undo it: git -C {shlex.quote(str(site))} checkout -- assets/wnash-resume.pdf")
+warn()
