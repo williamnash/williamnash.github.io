@@ -127,7 +127,7 @@ Advice for those who go:
 
 ### Amsterdam, Holland
 
-In Amsterdam I stayed at the [Lucky Lake Hostel](www.hostelworld.com/Lucky_Lake), which was about 45 minutes from the city center, but had a really nice lake. This was after I burst my eardrum, so unfortunately I couldn't swim in it. I would recommend staying in the city center if you really want to experience Amsterdam, but if you have already been or are looking for a quiet getaway, Lucky Lake might be a nice place to check out. 
+In Amsterdam I stayed at the Lucky Lake Hostel, which was about 45 minutes from the city center, but had a really nice lake. This was after I burst my eardrum, so unfortunately I couldn't swim in it. I would recommend staying in the city center if you really want to experience Amsterdam, but if you have already been or are looking for a quiet getaway, Lucky Lake might be a nice place to check out. 
 
 I went to Amsterdam both to experience the city I had heard about, and for the M.C. Escher museum. The museum was about an hour train ride away in the Hague, but worth the trip if you're a fan. It's in an old palace so each room has little blurbs about what the room was used for, then sweet Escher paintings or carvings on the walls. 
 

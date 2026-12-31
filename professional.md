@@ -15,7 +15,7 @@ lede: More than ten years of distributed systems and scientific computing, from 
       <ul>
         <li>Built a petabyte-scale geospatial data platform whose Dask workloads, on thousands of AWS workers, produce Chloris's commercial product: global carbon-stock maps spanning 25 years.</li>
         <li>Engineered the production ML pipeline behind those maps, from satellite feature generation through model training to continental-scale distributed inference.</li>
-        <li>Designed the engine behind Chloris's customer-facing carbon statistics for 72 countries. It aggregates arbitrary regions across the global Sentinel-2 grid (about 20,000 tiles in differing projections) without reprojecting pixels.</li>
+        <li>Designed the engine behind Chloris's customer-facing carbon statistics for 72 countries. It aggregates arbitrary regions across the global Sentinel-2 land grid (about 20,000 tiles in differing projections) without reprojecting pixels.</li>
         <li>Made spatially correlated confidence intervals on carbon aggregates tractable at continental scale, by approximating an O(N²) error-covariance sum over hundreds of millions of pixels with a banded stencil.</li>
         <li>Now re-architecting the pipeline: Argo Workflows builds of sharded Zarr cubes, GPU inference for PyTorch models on optical and radar time series, and versioned products in a STAC catalog.</li>
       </ul>

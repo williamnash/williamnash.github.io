@@ -11,22 +11,23 @@ description: "Zoom into the Mandelbrot set. Your graphics card computes every pi
 </section>
 
 <div class="explorer" id="mandelbrot">
+  <script>document.getElementById("mandelbrot").classList.add("live");</script>
   <canvas tabindex="0" role="application" aria-label="Mandelbrot set. Arrow keys move, plus and minus zoom, zero starts over."></canvas>
-  <img src="{{ '/images/mandelflow.jpg' | relative_url }}" alt="Spirals in the Mandelbrot set" width="1400" height="600">
-  <p class="sorry">The live version needs JavaScript and WebGL2, which this browser doesn't have switched on. Here's a still picture instead.</p>
+  <img src="{{ '/images/mandelflow.jpg' | relative_url }}" alt="Spirals in the Mandelbrot set" width="1400" height="600" loading="lazy">
+  <p class="sorry">The live version needs JavaScript and WebGL2, so here's a still picture instead.</p>
   <div class="controls">
     <button type="button" data-do="seahorse">Fly into Seahorse Valley</button>
     <button type="button" data-do="in" aria-label="Zoom in">+</button>
     <button type="button" data-do="out" aria-label="Zoom out">−</button>
     <button type="button" data-do="reset">Start over</button>
     <label>Colors <select><option value="0">Dusk</option><option value="1">Blue and gold</option><option value="2">Ember</option></select></label>
-    <span class="zoom">Zoom <output>1×</output></span>
+    <span class="zoom">Zoom <output aria-live="off">1×</output></span>
+    <span class="unseen" role="status"></span>
   </div>
 </div>
-<script>document.getElementById("mandelbrot").classList.add("live");</script>
-<script src="{{ '/public/js/mandelbrot.js' | relative_url }}" defer></script>
+<script src="{{ '/public/js/mandelbrot.js' | relative_url }}" defer onerror="document.getElementById('mandelbrot').classList.add('unsupported')"></script>
 
 <div class="about">
-  <p>Your graphics card computes every pixel as you move. A few thousand times in, ordinary 32-bit numbers get too coarse to tell neighboring pixels apart, so the shader starts carrying each number as a pair of them. Where the card allows it, that keeps the picture sharp to billions of times.</p>
-  <p>It uses the same shader kernel as <a href="https://github.com/williamnash/mandelflow">mandelflow</a>, my study of one fractal computed with bigger and bigger tools.</p>
+  <p>In the live version, your graphics card computes every pixel as you move. A few thousand times in, ordinary 32-bit numbers get too coarse to tell neighboring pixels apart, so the shader starts carrying each number as a pair of them. Where the card allows it, that keeps the picture sharp to billions of times.</p>
+  <p>It started from the GPU shader in <a href="https://github.com/williamnash/mandelflow">mandelflow</a>, my study of one fractal computed with bigger and bigger tools.</p>
 </div>

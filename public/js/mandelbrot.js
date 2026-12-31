@@ -1,15 +1,16 @@
-/* Mandelbrot explorer, from mandelflow's in-browser viewer (github.com/williamnash/mandelflow).
+/* Mandelbrot explorer. It started from the GPU shader in mandelflow (github.com/williamnash/mandelflow).
    Every pixel is computed in a WebGL2 fragment shader. Two kernels, picked by zoom depth:
      low:  plain 32-bit floats, down to SWITCH_WIDTH
      high: each number is a pair of 32-bit floats (df64), down to MIN_WIDTH
    While the view moves it draws at reduced resolution. Once it settles, a sharp frame is built
    off screen, then averaged with more frames sampled at other spots inside each pixel, which
-   smooths out the grain. It works in strips so a slow graphics card never freezes the page. */
+   smooths out the grain. Sharp frames are drawn in strips, starting small and growing only as
+   fast as the card allows, so the page stays responsive on slow ones. */
 (() => {
 "use strict";
 const root = document.getElementById("mandelbrot");
 if (!root) return;
-const canvas = root.querySelector("canvas"), readout = root.querySelector("output");
+const canvas = root.querySelector("canvas"), readout = root.querySelector("output"), spoken = root.querySelector("[role=status]");
 const paletteSelect = root.querySelector("select");
 const fail = () => root.classList.add("unsupported");
 const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: true });
@@ -259,7 +260,8 @@ const waitFloat = new Float32Array(4);
 const finish = float => gl.readPixels(0, 0, 1, 1, gl.RGBA, float ? gl.FLOAT : gl.UNSIGNED_BYTE, float ? waitFloat : wait);   // returns once the card is done
 function resize(w, h) { if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } }
 
-let scale = 0.5, strip = 64, sharp = null, lastMove = -1e9, moved = true, frame = 0, flight = null;
+const FIRST_STRIP = 32;        // rows; the last view may have been far cheaper to draw than this one
+let scale = 0.5, strip = FIRST_STRIP, sharp = null, lastMove = -1e9, moved = true, frame = 0, flight = null;
 const pixels = s => { const { w, h } = size(), d = Math.min(2, window.devicePixelRatio || 1) * s; return [Math.max(1, Math.round(w * d)), Math.max(1, Math.round(h * d))]; };
 
 function drawMoving() {
@@ -286,6 +288,7 @@ function drawSharp() {                 // one strip per frame; true when the pic
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, targetTexture, 0);
     sharp = { w, h, y: h, k: 0 };
+    strip = FIRST_STRIP;
   }
   const { w, h, k } = sharp, rows = Math.min(sharp.y, Math.max(4, Math.round(strip))), began = performance.now();
   gl.bindFramebuffer(gl.FRAMEBUFFER, target);
@@ -320,11 +323,17 @@ function describe() {
   const zoom = start / view.width, round = zoom < 10 ? zoom.toFixed(1) : Number(zoom.toPrecision(3)).toLocaleString("en-US");
   readout.textContent = `${round}×` + (view.width <= minWidth() * 1.001 ? ", as deep as it goes" : "");
 }
+let announced = "";            // screen readers hear the zoom once the view settles, not on every frame
+function announce() {
+  if (announced && announced !== readout.textContent) spoken.textContent = `Zoom ${readout.textContent}`;
+  announced = readout.textContent;
+}
 function tick(now) {
   frame = 0;
   if (flight) fly(now);
   if (moved) { moved = false; sharp = null; drawMoving(); describe(); request(); return; }
   if (now - lastMove < 140) { request(); return; }
+  if (!sharp) announce();
   if (!drawSharp()) request(); else root.dataset.ready = "true";
 }
 function request() { if (!frame) frame = requestAnimationFrame(tick); }
@@ -345,7 +354,7 @@ function fly(now) {
 function goHome() { flight = null; start = view.width = homeWidth(); view.re = -0.65; view.im = 0; change(); }
 function goSeahorse() {
   const to = { ...SEAHORSE, width: clampWidth(SEAHORSE.width) };
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { flight = null; Object.assign(view, to); change(); return; }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { flight = null; scale = 0.25; Object.assign(view, to); change(); return; }
   goHome();
   flight = { start: performance.now(), ms: 12000, from: { ...view }, to };
 }
@@ -365,7 +374,12 @@ function grip() {                      // middle of the fingers, and how far apa
   return { x, y, spread: p.length > 1 ? Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) : 0 };
 }
 const place = e => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+function letGo(e) {
+  fingers.delete(e.pointerId);
+  if (!fingers.size) canvas.classList.remove("dragging");
+}
 canvas.addEventListener("pointerdown", e => {
+  if (e.button) return;                // left button, finger or pen only
   flight = null;
   canvas.setPointerCapture(e.pointerId);
   fingers.set(e.pointerId, place(e));
@@ -373,6 +387,7 @@ canvas.addEventListener("pointerdown", e => {
 });
 canvas.addEventListener("pointermove", e => {
   if (!fingers.has(e.pointerId)) return;
+  if (!e.buttons) { letGo(e); return; }   // the button came up somewhere we could not see
   const before = grip();
   fingers.set(e.pointerId, place(e));
   const after = grip(), s = view.width / size().w;
@@ -382,10 +397,7 @@ canvas.addEventListener("pointermove", e => {
   clampCentre();
   change();
 });
-for (const type of ["pointerup", "pointercancel"]) canvas.addEventListener(type, e => {
-  fingers.delete(e.pointerId);
-  if (!fingers.size) canvas.classList.remove("dragging");
-});
+for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) canvas.addEventListener(type, letGo);
 
 // Keys and buttons
 const middle = factor => { flight = null; const { w, h } = size(); zoomAt(w / 2, h / 2, factor); change(); };
